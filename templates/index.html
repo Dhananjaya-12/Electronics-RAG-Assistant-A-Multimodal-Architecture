@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Electronics Chat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <!-- Animated Background Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="app-container">
+
+        <!-- Sidebar (Settings) -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="logo-icon">🤖</div>
+                <h2>Electronics AI</h2>
+            </div>
+
+            <div class="settings">
+                <h3>Settings</h3>
+
+                <div class="setting-group">
+                    <label for="top_k">Documents Retrieved: <span id="top_k_val">7</span></label>
+                    <div class="slider-container">
+                        <input type="range" id="top_k" min="1" max="20" value="7">
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label for="category_select">Category Filter</label>
+                    <select id="category_select">
+                        <option value="(none)">All Categories</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label class="toggle-container">
+                        <span>Show Images in Products</span>
+                        <input type="checkbox" id="show_images" checked>
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+
+                <div class="setting-group">
+                    <label for="system_prompt">System Prompt</label>
+                    <textarea id="system_prompt" placeholder="Optional: Guide the AI's answering style..."></textarea>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="dot"></span> Online
+                </div>
+                <div>v2.0 Chat Engine</div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content glass-panel">
+
+            <header class="main-header">
+                <div class="header-text">
+                    <h1>Assistive Search</h1>
+                    <p>Ask anything or upload a product photo.</p>
+                </div>
+            </header>
+
+            <!-- Chat History Scrollable Window -->
+            <div class="chat-history" id="chat_history">
+
+                <div class="message assistant intro-msg">
+                    <div class="avatar">🤖</div>
+                    <div class="msg-content">
+                        Hi! I'm your AI shopping assistant. What electronics are you looking for today? You can type a
+                        query or attach a picture to find a product!
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Unified Chat Input Bar -->
+            <div class="chat-input-wrapper">
+                <!-- Staged Image Preview (Hidden unless image added) -->
+                <div id="staged_image_container" class="staged-image-container hidden">
+                    <img id="staged_image_preview" src="" alt="Staged Upload">
+                    <button id="remove_staged_image" class="remove-btn">✕</button>
+                    <div class="staged-label">Image attached for Visual Search</div>
+                </div>
+
+                <div class="chat-input-box">
+                    <label for="file_input" class="attachment-btn" title="Attach Image">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48">
+                            </path>
+                        </svg>
+                    </label>
+                    <input type="file" id="file_input" accept="image/*" class="hidden">
+
+                    <textarea id="chat_input" rows="1" placeholder="Message Electronics AI..."></textarea>
+
+                    <button id="send_btn" class="send-btn" title="Send">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Product Card Template -->
+    <template id="product_card_template">
+        <div class="product-card fade-up">
+            <div class="card-header">
+                <span class="source-badge"></span>
+                <span class="category-badge"></span>
+            </div>
+            <div class="card-images"></div>
+            <h4 class="product-title"></h4>
+            <div class="product-section"></div>
+            <div class="chunk-quote"></div>
+            <div class="product-meta">
+                <span class="price"></span>
+                <span class="rating"></span>
+            </div>
+        </div>
+    </template>
+
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
